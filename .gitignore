@@ -1,0 +1,54 @@
+# =====================================================================================
+# Never commit game files or anything converted from them.
+# =====================================================================================
+
+# Conversion output: "silentwii convert <game> out" writes out/sd and out/generated
+/out/
+/generated/
+
+# The game itself, in case someone keeps a copy inside the repo folder
+KSHG.exe
+*.dll
+Data/
+
+# Converted data and the game's own file formats
+*.bin
+*.chr
+*.dds
+*.xab
+*.cadb
+*.cib
+*.squbin
+*.ynabin
+*.pcm
+*.mp4
+*.mkv
+
+# =====================================================================================
+# Wii build (devkitPro)
+# =====================================================================================
+/build/
+*.dol
+*.elf
+*.o
+*.d
+*.map
+
+# =====================================================================================
+# Python
+# =====================================================================================
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# =====================================================================================
+# Editors / operating system
+# =====================================================================================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

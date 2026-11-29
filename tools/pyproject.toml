@@ -1,0 +1,39 @@
+# --- How to build/install this package -----------------------------------------------
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+# --- The package itself ------------------------------------------------------------------
+[project]
+name = "silentwii"
+description = "Converts a user-supplied copy of Silent Hill: The Arcade (PC) into data for the Silent Wii port"
+license = { text = "GPL-3.0-or-later" }
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "Pillow>=10",
+]
+dynamic = ["version"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.4"]
+
+[project.scripts]
+silentwii = "silentwii.cli:main"
+
+[tool.setuptools]
+packages = { find = { include = ["silentwii*"] } }
+
+[tool.setuptools.dynamic]
+version = { attr = "silentwii.__version__" }
+
+# --- Developer tools -----------------------------------------------------------------------
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
